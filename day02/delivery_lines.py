@@ -8,14 +8,21 @@ All the deliveries here are made up. We wrote the rule ourselves (every kilometr
 before the driver leaves), so whenever the model tells us something, we can check it against the truth.
 
 WHAT EACH STEP SHOWS
+Day 2 has two videos, and this one file covers both. The question sheet beside it does too.
+
+ Part 1 video, linear regression
   1. A line through five deliveries, found with the exact formula and then again by walking downhill.
   2. Why the exact formula gets too heavy when there are many columns.
   3. What goes wrong when long trips are harder to guess than short ones, and how to repair it.
   4. Why a weight can come out negative when two columns say nearly the same thing.
+
+ Part 2 video, logistic regression
   5. Why a straight line is the wrong shape for a yes or no question.
   6. Logistic regression, which fixes that.
   7. Why we score it with log loss, and a check of the two slopes used in the proof.
   8. Data where the weight keeps growing and never settles.
+
+ After both
   9. A small look ahead to Day 3.
 
 WORDS USED IN THE CODE
@@ -125,6 +132,8 @@ def log_loss(w, b, x, y):
 def main():
     rng = np.random.default_rng(SEED)
 
+    # ========== PART 1 VIDEO: LINEAR REGRESSION (steps 1 to 4) ==========
+
     # STEP 1. The same line, two ways.
     # Look for: the exact formula says 5 and 8, and the downhill walk ends at the same place.
     # Also notice that w shoots past 5 to about 6.2 within 10 steps, and then w and b need thousands more to settle.
@@ -200,6 +209,8 @@ def main():
     km = rng.uniform(1, 10, 40)
     X = np.column_stack([np.ones(40), km, km * 0.621371])
     print(f"   km and miles together: rank {np.linalg.matrix_rank(X)} of 3 columns")
+
+    # ========== PART 2 VIDEO: LOGISTIC REGRESSION (steps 5 to 8) ==========
 
     # STEP 5. Now the question is "will it be late?". First we try the line we already have.
     # Look for: a chance below 0% and one above 100%, which can't mean anything.

@@ -5,7 +5,10 @@ The code and question sheets for the Code Tech video series. There's one folder 
 | Day | Topic | Lab | Questions with answers |
 |---|---|---|---|
 | 1 | Data leakage | [coin_leak.py](day01/coin_leak.py) | [Question sheet (PDF)](day01/Day01-question-sheet.pdf) |
-| 2 | Linear and logistic regression | [delivery_lines.py](day02/delivery_lines.py) | [Question sheet (PDF)](day02/Day02-question-sheet.pdf) |
+| 2, part 1 | Linear regression | [delivery_lines.py](day02/delivery_lines.py), steps 1 to 4 | [Question sheet (PDF)](day02/Day02-question-sheet.pdf), questions 1, 2, 3 and 10 |
+| 2, part 2 | Logistic regression | [delivery_lines.py](day02/delivery_lines.py), steps 5 to 8 | [Question sheet (PDF)](day02/Day02-question-sheet.pdf), questions 4 to 9 and 11 |
+
+Day 2 has two videos, but they share one lab file and one question sheet.
 
 ## Running a lab
 
