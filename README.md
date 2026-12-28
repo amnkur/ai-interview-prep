@@ -7,6 +7,7 @@ The code and question sheets for the Code Tech video series. There's one folder 
 | 1 | Data leakage | [coin_leak.py](day01/coin_leak.py) | [Question sheet (PDF)](day01/Day01-question-sheet.pdf) |
 | 2, part 1 | Linear regression | [delivery_lines.py](day02/delivery_lines.py), steps 1 to 4 | [Question sheet (PDF)](day02/Day02-question-sheet.pdf), questions 1, 2, 3 and 10 |
 | 2, part 2 | Logistic regression | [delivery_lines.py](day02/delivery_lines.py), steps 5 to 8 | [Question sheet (PDF)](day02/Day02-question-sheet.pdf), questions 4 to 9 and 11 |
+| 3, part 1 | Overfitting, bias and variance | [wiggly_curve.py](day03/wiggly_curve.py), steps 1 to 6 | [Question sheet (PDF)](day03/Day03-question-sheet.pdf), questions 1 to 5 |
 
 Day 2 has two videos, but they share one lab file and one question sheet.
 
