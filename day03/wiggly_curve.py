@@ -23,6 +23,7 @@ Day 3 has two videos, and this one file covers both. The question sheet beside i
   8. L2 and L1 on one weight, small enough to do by hand.
   9. The two distances from Day 2, with a cost for large weights.
  10. Choosing the strength of the cost, and why the training miss can't do it.
+ 11. The curve from the video, taken apart into a line and a wiggle. Try any price you like.
 
 WORDS USED IN THE CODE
   km, minutes   what we know, and what we want to guess
@@ -39,6 +40,7 @@ import numpy as np
 LUCK = 3        # step 2 to 4: how much luck each delivery gets, in minutes. Try 1, then 6.
 COPIES = 1      # step 3: how many deliveries we get at each distance in one week. Try 10.
 WEEKS = 20000   # step 3: how many weeks we collect. Try 3: can you still trust the variance?
+PRICES = (0, 5, 10, 15, 20, 30, 50)   # step 11: the price for a full dial. Put in any numbers you like.
 
 KM = np.array([1, 2, 3, 4, 5], float)
 MINUTES = np.array([14, 16, 23, 30, 32], float)      # the five deliveries from Day 2
@@ -190,7 +192,7 @@ def main():
         if step in (1, 10, 100, 1000, 10000):
             print(f"   {step:5d} steps: training {((W @ A.T - seen) ** 2).mean():5.1f}, new ones {((W @ A.T - new) ** 2).mean():5.1f}")
 
-    # ========== PART 2 VIDEO: REGULARIZATION (steps 7 to 10) ==========
+    # ========== PART 2 VIDEO: REGULARIZATION (steps 7 to 11) ==========
 
     # STEP 7. Day 2's clean data: up to 4 km on time, from 5 km late. A steeper curve always scored a little better.
     # Now the loss is: average log loss + lam * w^2. A large weight has to earn its place.
@@ -247,6 +249,31 @@ def main():
     for lam in (0, 0.01, 0.1, 1, 10, 100):
         hidden = np.mean([score(part != f, part == f, lam) for f in range(5)])
         print(f"   lam {lam:<5}: training {score(everything, everything, lam):6.1f}, hidden parts {hidden:6.1f}")
+
+    # STEP 11. The curve from the video. It's the straight line plus one wiggle, so it only has two weights:
+    # the slope (5) and the wiggle (1). Both pay the same price, as in the video. The starting time b doesn't pay.
+    # The misses are squared and added up for one week of five deliveries.
+    #   hidden weeks   the three weeks from step 2, on average
+    #   many weeks     the average over endless new weeks, worked out exactly: the gap to the truth, plus the luck
+    # Look for: with L1 the wiggle is exactly zero from a price of 20. Below that, some of it is still there.
+    # With L2 it gets small, but it never goes away.
+    # Then compare 10 with 20 under L1. From 1 to 5 km, 10 is a little better over many weeks. Now look at 8 km.
+    # All these weeks stop at 5 km, so their scores can't warn you about a longer trip.
+    # The L2 numbers aren't the ones from the video. There only the wiggle paid at first, and here the slope pays too.
+    print("11. THE LINE, THE WIGGLE AND ANY PRICE YOU LIKE (the true time at 8 km is 48)")
+
+    def shapes(km):
+        d = np.atleast_1d(np.asarray(km, float)) - 3
+        return np.column_stack([d, (17 * d - 5 * d ** 3) / 6])      # the line, and the wiggle at full size
+
+    for name, method in (("L1", l1_fit), ("L2", l2_fit)):
+        for lam in PRICES:
+            w = method(shapes(KM), MINUTES, lam)
+            says = MINUTES.mean() + shapes(KM) @ w
+            hidden = ((three - says) ** 2).sum(1).mean()
+            many = ((says - true_rule(KM)) ** 2).sum() + 5 * LUCK ** 2
+            print(f"   {name} price {lam:3}: slope {w[0]:.2f}, wiggle {w[1]:.2f} | old week {((MINUTES - says) ** 2).sum():5.1f}, hidden weeks {hidden:5.1f},"
+                  f" many weeks {many:5.1f} | 8 km: {MINUTES.mean() + (shapes(8) @ w)[0]:.0f} min")
 
 
 if __name__ == "__main__":
