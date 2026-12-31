@@ -33,6 +33,12 @@ WORDS USED IN THE CODE
   tp, fp          flagged and sick (right), flagged and healthy (a false alarm)
   fn, tn          not flagged but sick (a miss), not flagged and healthy (right)
 
+SHORT NAMES
+  ROC             Receiver Operating Characteristic: the curve of recall against the false alarm rate, for every line
+  AUC             Area Under the Curve, so ROC-AUC is the area under the ROC curve
+  PR-AUC          Precision-Recall, Area Under the Curve. Average precision is a common way to work it out
+  F1              just a name. One score made from precision and recall
+
 Try changing the settings below one at a time. Guess what will happen first, then run it.
 """
 import numpy as np
@@ -199,7 +205,8 @@ def main():
 
     # STEP 9. These two scores look at every line at once, so they judge the order of the list.
     # Then 9,900 healthy people join. The model finds all of them less suspicious than anyone on the board.
-    # Look for: ROC-AUC goes up to almost 100%. Average precision doesn't move, because the top of the list is the same.
+    # Look for: ROC-AUC goes up to almost 100%. Average precision (the video also calls it PR-AUC)
+    # doesn't move, because the top of the list is the same.
     print("9. SCORES FOR EVERY LINE AT ONCE")
     more = np.concatenate([SICK, np.zeros(9900, bool)])
     for name, people in (("100 people   ", SICK), ("10,000 people", more)):
